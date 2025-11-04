@@ -1,0 +1,3 @@
+<h2>加選/退選課程</h2><form method='post'>{% csrf_token %}
+<select name='course_id'>{% for c in courses %}<option value='{{ c.course_id }}'>{{ c.name }}</option>{% endfor %}</select>
+<input type='submit' value='加選課程'></form><a href='{% url "main" %}'>回主頁</a>

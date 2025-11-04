@@ -1,0 +1,5 @@
+<h2>{{ student.name }} 的課程成績</h2>
+<table border='1'><tr><th>課程名稱</th><th>期中</th><th>期末</th><th>平均</th></tr>
+{% for e in enrollments %}<tr><td><a href='{% url "course_detail" e.course.course_id %}'>{{ e.course.name }}</a></td>
+<td>{{ e.midterm_score }}</td><td>{{ e.final_score }}</td><td>{{ e.average|floatformat:2 }}</td></tr>{% endfor %}</table>
+<p>整體平均：{{ avg_score|floatformat:2 }}</p><p><a href='{% url "add_course" %}'>新增課程</a> | <a href='{% url "enroll_course" %}'>加選/退選課程</a></p>
